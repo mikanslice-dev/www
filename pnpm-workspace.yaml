@@ -1,3 +1,17 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+engineStrict: true
+
+catalog:
+  prettier: "3.9.6"
+  turbo: "^2.11.14"
+  typescript: "7.0.2"
+  react: "19.2.8"
+  react-dom: "19.2.8"
+  next: "16.3.8"
+  "@types/node": "26.4.1"
+  "@types/react": "19.2.18"
+  "@types/react-dom": "19.2.5"
+  "eslint": "10.9.1"
