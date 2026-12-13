@@ -1,0 +1,18 @@
+{
+    "name": "@repo/tailwind",
+    "version": "0.1.0",
+    "type": "module",
+    "private": true,
+    "exports": {
+        "./theme": "./theme.css",
+        "./postcss-config": "./postcss-config.js"
+    },
+    "scripts": {
+        "clean": "git clean -xdf .cache .turbo dist node_modules"
+    },
+    "dependencies": {
+        "postcss": "^8.5.35",
+        "tailwindcss": "^4.3.5",
+        "@tailwindcss/postcss": "^4.3.5"
+    }
+}
