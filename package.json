@@ -6,10 +6,10 @@
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types",
     "clean": "turbo run clean",
     "clean:turbo": "git clean -xdf .turbo node_modules",
-    "clean:all": "turbo run clean && pnpm clean:turbo"
+    "clean:all": "turbo run clean && pnpm clean:turbo",
+    "typecheck": "turbo run typecheck --continue"
   },
   "devDependencies": {
     "prettier": "catalog:",

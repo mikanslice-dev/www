@@ -2,6 +2,11 @@
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
   "tasks": {
+    "topo": {
+      "dependsOn": [
+        "^topo"
+      ]
+    },
     "build": {
       "dependsOn": [
         "^build"
@@ -13,7 +18,8 @@
       "outputs": [
         ".next/**",
         "!.next/cache/**",
-        "!.next/dev/**"
+        "dist/**",
+        ".cache/tsbuildinfo.json"
       ]
     },
     "lint": {
@@ -21,9 +27,13 @@
         "^lint"
       ]
     },
-    "check-types": {
+    "typecheck": {
       "dependsOn": [
-        "^check-types",
+        "topo"
+      ],
+      "outputs": [
+        ".cache/tsbuildinfo.json",
+        ".next/types/**"
       ]
     },
     "dev": {

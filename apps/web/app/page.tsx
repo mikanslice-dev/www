@@ -1,6 +1,7 @@
 import { Button } from "@repo/ui/button";
+import { JSX } from "react";
 
-export default function Home() {
+export default function Home(): JSX.Element {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background p-8">
       <h1 className="text-4xl font-bold text-foreground">Hello World</h1>
