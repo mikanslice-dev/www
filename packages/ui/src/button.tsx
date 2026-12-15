@@ -1,19 +1,20 @@
 "use client";
 
-import { JSX, ReactNode } from "react";
-import { cn } from "./lib/utils";
+import { type JSX, type ReactNode } from "react";
 
-interface ButtonProps {
+import { cn } from "./lib/utilities";
+
+interface ButtonProperties {
+  appName: string;
   children: ReactNode;
   className?: string;
-  appName: string;
 }
 
-export const Button = ({
+export function Button({
+  appName,
   children,
   className,
-  appName,
-}: ButtonProps): JSX.Element => {
+}: ButtonProperties): JSX.Element {
   return (
     <button
       className={cn(
@@ -25,4 +26,4 @@ export const Button = ({
       {children}
     </button>
   );
-};
+}

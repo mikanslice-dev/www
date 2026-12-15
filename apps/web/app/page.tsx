@@ -1,5 +1,6 @@
+import { type JSX } from "react";
+
 import { Button } from "@repo/ui/button";
-import { JSX } from "react";
 
 export default function Home(): JSX.Element {
   return (

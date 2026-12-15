@@ -6,13 +6,30 @@ packages:
 engineStrict: true
 
 catalog:
-  prettier: "3.10.2"
+  prettier: "3.10.3"
   turbo: "^2.11.14"
-  typescript: "7.0.2"
+  typescript: "npm:@typescript/typescript6@^6.0.2"
+  typescript-7: "npm:typescript@^7.0.2"
   react: "19.3.1"
   react-dom: "19.3.1"
   next: "16.5.1"
   "@types/node": "26.6.12"
-  "@types/react": "19.3.3"
+  "@types/react": "19.3.4"
   "@types/react-dom": "19.3.0"
   "eslint": "10.17.0"
+  jiti: 2.7.0
+
+minimumReleaseAgeExclude:
+  - "@types/react@19.3.4"
+  - "@typescript-eslint/eslint-plugin@8.76.0"
+  - "@typescript-eslint/parser@8.76.0"
+  - "@typescript-eslint/project-service@8.76.0"
+  - "@typescript-eslint/scope-manager@8.76.0"
+  - "@typescript-eslint/tsconfig-utils@8.76.0"
+  - "@typescript-eslint/type-utils@8.76.0"
+  - "@typescript-eslint/types@8.76.0"
+  - "@typescript-eslint/typescript-estree@8.76.0"
+  - "@typescript-eslint/utils@8.76.0"
+  - "@typescript-eslint/visitor-keys@8.76.0"
+  - eslint-plugin-import-x@4.20.2
+  - typescript-eslint@8.76.0

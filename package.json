@@ -4,7 +4,8 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
+    "lint": "turbo run lint --continue",
+    "lint:fix": "turbo run lint:fix --continue",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "clean": "turbo run clean",
     "clean:turbo": "git clean -xdf .turbo node_modules",
@@ -14,7 +15,8 @@
   "devDependencies": {
     "prettier": "catalog:",
     "turbo": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "typescript-7": "catalog:"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {
