@@ -1,0 +1,79 @@
+{
+    // Monorepo ESLint (stable across pnpm/Turborepo workspaces)
+    "eslint.workingDirectories": [
+        {
+            "pattern": "./"
+        },
+        {
+            "pattern": "apps/*/"
+        },
+        {
+            "pattern": "packages/*/"
+        },
+        {
+            "pattern": "tooling/*/"
+        }
+    ],
+    "eslint.useFlatConfig": true,
+    "eslint.runtime": "node",
+    "eslint.validate": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact"
+    ],
+    // Formatting: Prettier formats on save; ESLint fixes are explicit
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "prettier.ignorePath": ".gitignore",
+    "prettier.requireConfig": true,
+    // TypeScript: use workspace TypeScript to match repo tooling
+    "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+    "js/ts.tsdk.path": "node_modules/typescript/lib",
+    // Tailwind IntelliSense
+    "files.associations": {
+        "*.css": "tailwindcss"
+    },
+    "tailwindCSS.classFunctions": [
+        "cn",
+        "cva",
+        "cx"
+    ],
+    // Excludes: reduce noise & watcher load in a Turborepo/Next.js monorepo
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/.turbo": true,
+        "**/.next": true,
+        "**/dist": true,
+        "**/coverage": true,
+        "**/.vercel": true
+    },
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/.turbo/**": true,
+        "**/.next/**": true,
+        "**/dist/**": true,
+        "**/coverage/**": true,
+        "**/.vercel/**": true
+    },
+    // File Nesting: group related files for better explorer organization
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "*.ts": "${capture}.js, ${capture}.typegen.ts",
+        "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+        "*.jsx": "${capture}.js",
+        "*.tsx": "${capture}.ts, ${capture}.typegen.ts",
+        "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, .eslintrc.json, next.config.mjs, postcss.config.mjs, tailwind.config.ts, tsconfig.json, next-env.d.ts, .gitignore, next.config.ts, .eslintrc.cjs, .env, .env.example, eslint.config.mjs, .lintstagedrc, .prettierrc.mjs, postcss.config.cjs, tailwind.config.cjs, tsconfig.base.json, .npmrc, .prettierignore, .tool-versions, commitlint.config.mjs, pnpm-workspace.yaml, turbo.json",
+        "*.mts": "${capture}.typegen.ts",
+        "*.cts": "${capture}.typegen.ts"
+    },
+    // TODO Tree settings
+    "todo-tree.general.tags": [
+        "todo",
+        "TODO",
+        "Todo"
+    ]
+}
