@@ -5,6 +5,8 @@ packages:
 
 engineStrict: true
 
+linkWorkspacePackages: true
+
 publicHoistPattern:
   - "prettier-plugin-*"
 
