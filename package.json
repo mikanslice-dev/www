@@ -13,11 +13,22 @@
     "format:fix": "turbo run format:fix --continue",
     "lint": "turbo run lint --continue",
     "lint:fix": "turbo run lint:fix --continue",
+    "prepare": "husky",
     "typecheck": "turbo run typecheck --continue"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml,css}": [
+      "prettier --write"
+    ]
   },
   "prettier": "@repo/prettier",
   "devDependencies": {
     "@repo/prettier": "workspace:*",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:",
