@@ -26,6 +26,8 @@
   },
   "prettier": "@repo/prettier",
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@repo/prettier": "workspace:*",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
