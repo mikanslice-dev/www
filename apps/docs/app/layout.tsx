@@ -1,6 +1,6 @@
 import { type JSX } from "react";
 
-import  { type Metadata } from "next";
+import { type Metadata } from "next";
 import localFont from "next/font/local";
 
 import "./styles.css";

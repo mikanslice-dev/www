@@ -6,9 +6,7 @@
     "incremental": true,
     "assumeChangesOnlyAffectDirectDependencies": true,
     "tsBuildInfoFile": "${configDir}/.cache/tsbuildinfo.json",
-    "lib": [
-      "ES2023"
-    ],
+    "lib": ["ES2023"],
     "moduleDetection": "force",
     "resolveJsonModule": true,
     "skipLibCheck": true,

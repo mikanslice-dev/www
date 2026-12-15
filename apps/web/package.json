@@ -1,32 +1,36 @@
 {
   "name": "web",
   "version": "0.1.0",
-  "type": "module",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev --port 3000",
     "build": "next build",
-    "start": "next start",
+    "clean": "git clean -xdf .cache .turbo .next node_modules",
+    "dev": "next dev --port 3000",
+    "format": "prettier . --ignore-path ../../.prettierignore --check --cache --cache-location .cache/.prettiercache",
+    "format:fix": "prettier --ignore-path ../../.prettierignore --write . && prettier --ignore-path ../../.prettierignore --check --cache --cache-location .cache/.prettiercache .",
     "lint": "eslint . --cache --cache-location .cache/.eslintcache --max-warnings 0",
     "lint:fix": "eslint . --cache --cache-location .cache/.eslintcache --fix",
-    "typecheck": "next typegen && tsc --noEmit",
-    "clean": "git clean -xdf .cache .turbo .next node_modules"
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@repo/tailwind": "workspace:*",
     "@repo/ui": "workspace:*",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "@repo/tailwind": "workspace:*"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@repo/eslint": "workspace:*",
+    "@repo/prettier": "workspace:*",
     "@repo/typescript": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",
-    "typescript": "catalog:",
-    "jiti": "catalog:"
+    "jiti": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
   }
 }

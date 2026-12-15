@@ -18,7 +18,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+        "bg-primary text-primary-foreground hover:bg-primary/90 focus:ring-ring rounded-lg px-4 py-2 transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none",
         className,
       )}
       onClick={() => alert(`Hello from your ${appName} app!`)}

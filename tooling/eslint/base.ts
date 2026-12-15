@@ -7,7 +7,7 @@ import securityPlugin from "eslint-plugin-security";
 import turboPlugin from "eslint-plugin-turbo";
 import unicornPlugin from "eslint-plugin-unicorn";
 import unusedImports from "eslint-plugin-unused-imports";
-import { includeIgnoreFile, } from "eslint/config";
+import { includeIgnoreFile } from "eslint/config";
 import { defineConfig } from "eslint/config";
 import path from "node:path";
 import tseslint from "typescript-eslint";

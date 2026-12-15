@@ -5,6 +5,9 @@ packages:
 
 engineStrict: true
 
+publicHoistPattern:
+  - "prettier-plugin-*"
+
 catalog:
   prettier: "3.10.3"
   turbo: "^2.11.14"

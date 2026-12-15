@@ -5,9 +5,9 @@ import { nextjsConfig } from "@repo/eslint/nextjs";
 import { reactConfig } from "@repo/eslint/react";
 
 const config: ReturnType<typeof defineConfig> = defineConfig(
-    baseConfig,
-    reactConfig,
-    nextjsConfig,
+  baseConfig,
+  reactConfig,
+  nextjsConfig,
 );
 
 export default config;
