@@ -23,6 +23,7 @@ catalog:
   "@types/react-dom": "19.3.0"
   "eslint": "10.17.0"
   jiti: 2.7.0
+  "@svgr/webpack": 8.1.0
 
 minimumReleaseAgeExclude:
   - "@types/react@19.3.4"
