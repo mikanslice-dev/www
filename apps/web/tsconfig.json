@@ -9,7 +9,7 @@
     "strictNullChecks": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@public/*": ["./src/public/*"]
+      "@assets/*": ["./src/assets/*"]
     }
   },
   "include": [

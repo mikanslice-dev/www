@@ -1,6 +1,6 @@
 import { type JSX } from "react";
 
-import MainLogo from "@public/main-logo.svg";
+import MainLogo from "@assets/main-logo.svg";
 
 interface Properties {
   className?: string;
