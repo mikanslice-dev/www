@@ -1,7 +1,5 @@
 @import "@repo/tailwind/theme";
 
-@source "../../../packages/ui/src/*.{ts,tsx}";
-
 @theme inline {
   --font-mono: var(--font-inconsolata), var(--font-biz-udgothic), monospace;
 }

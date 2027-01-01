@@ -14,11 +14,8 @@ export default {
       "always",
       [
         // apps
-        "docs",
         "web",
         // packages
-        "math",
-        "ui",
         // tooling
         "tooling",
         "eslint",
