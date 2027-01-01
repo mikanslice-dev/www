@@ -3,15 +3,38 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
+    "clean": "turbo run clean",
+    "clean:all": "turbo run clean && pnpm clean:turbo",
+    "clean:turbo": "git clean -xdf .turbo node_modules",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "format": "turbo run format --continue",
+    "format:all": "prettier --check .",
+    "format:all:fix": "prettier --write .",
+    "format:fix": "turbo run format:fix --continue",
+    "lint": "turbo run lint --continue",
+    "lint:fix": "turbo run lint:fix --continue",
+    "prepare": "husky",
+    "typecheck": "turbo run typecheck --continue"
   },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml,css}": [
+      "prettier --write"
+    ]
+  },
+  "prettier": "@repo/prettier",
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@repo/prettier": "workspace:*",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "catalog:",
     "turbo": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "typescript-7": "catalog:"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {

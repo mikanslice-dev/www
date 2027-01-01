@@ -3,12 +3,27 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./*": "./src/*.tsx"
+    "./*": "./src/*.tsx",
+    "./lib/*": "./src/lib/*.ts"
   },
   "scripts": {
-    "lint": "eslint . --max-warnings 0",
+    "clean": "git clean -xdf .cache .turbo .next node_modules",
+    "format": "prettier . --ignore-path ../../.prettierignore --check --cache --cache-location .cache/.prettiercache",
+    "format:fix": "prettier --ignore-path ../../.prettierignore --write . && prettier --ignore-path ../../.prettierignore --check --cache --cache-location .cache/.prettiercache .",
     "generate:component": "turbo gen react-component",
-    "check-types": "tsc --noEmit"
+    "lint": "eslint . --cache --cache-location .cache/.eslintcache --max-warnings 0",
+    "lint:fix": "eslint . --cache --cache-location .cache/.eslintcache --fix",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/prettier": "workspace:*",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jiti": "catalog:",
+    "prettier": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@repo/eslint": "workspace:*",
@@ -18,9 +33,5 @@
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:"
-  },
-  "dependencies": {
-    "react": "catalog:",
-    "react-dom": "catalog:"
   }
 }

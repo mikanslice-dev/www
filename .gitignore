@@ -18,6 +18,9 @@ coverage
 # Turbo
 .turbo
 
+# Tooling caches
+.cache
+
 # Vercel
 .vercel
 
@@ -36,3 +39,6 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Caches
+.cache

@@ -1,0 +1,19 @@
+{
+    "recommendations": [
+        // 必須
+        "bradlc.vscode-tailwindcss", // Tailwindの補完/検証（classNameの入力体験）
+        "dbaeumer.vscode-eslint", // ESLintの診断・修正を有効化（モノレポでも効かせる）
+        "esbenp.prettier-vscode", // Prettierでフォーマットを統一（保存時整形など）
+        // 便利
+        "formulahendry.auto-rename-tag", // JSX/HTMLの開始/終了タグを同期リネーム
+        "natqe.reload", // ブラウザ/拡張のリロードを手早く実行（開発中の小物）
+        "stivo.tailwind-fold", // Tailwindの長いclassNameを折りたたんで見やすく
+        "yoavbls.pretty-ts-errors", // TypeScriptのエラー表示を読みやすく整形
+        "usernamehw.errorlens", // エラー/警告を行内に強調表示（好みは分かれる）
+        "Gruntfuggly.todo-tree", // TODO/FIXMEなどのコメントをツリー表示
+        "wix.vscode-import-cost", // importのサイズ目安を表示（重い/うるさいなら外してOK）
+        // 好み
+        "oderwat.indent-rainbow", // インデントを色分け表示
+        "vscode-icons-team.vscode-icons", // ファイルアイコンテーマ
+    ]
+}
