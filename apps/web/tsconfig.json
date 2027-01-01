@@ -6,12 +6,17 @@
         "name": "next"
       }
     ],
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@public/*": ["./src/public/*"]
+    }
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
     "next-env.d.ts",
+    "svg.d.ts",
     "next.config.js",
     ".next/types/**/*.ts"
   ],

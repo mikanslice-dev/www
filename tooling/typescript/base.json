@@ -14,7 +14,6 @@
     "target": "ES2023",
     "isolatedModules": true,
     "isolatedDeclarations": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
