@@ -5,7 +5,7 @@ export function Footer(): JSX.Element {
 
   return (
     <footer className="py-6 text-center text-sm text-gray-500">
-      <p>&copy; {year} Mikan. All rights reserved.</p>
+      <p>&copy; {year} Mikan. Licensed under MIT.</p>
     </footer>
   );
 }

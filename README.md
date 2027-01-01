@@ -1,159 +1,101 @@
-# Turborepo starter
+# MikanSlice
 
-This Turborepo starter is maintained by the Turborepo core team.
+MikanSliceのWebサイトです。現在は準備中のページを表示しています。
 
-## Using this example
+## 概要
 
-Run the following command:
+- Next.js 16 / React 19によるWebアプリケーション
+- pnpmワークスペースとTurborepoによるモノレポ構成
+- TypeScript、ESLint、Prettierを使用
+- Node.js 26とpnpm 12を想定
 
-```sh
-npx create-turbo@latest
+## ディレクトリ構成
+
+```text
+.
+├── apps/
+│   └── web/          # Next.jsアプリケーション
+├── tooling/
+│   ├── eslint/       # 共有ESLint設定
+│   ├── prettier/     # 共有Prettier設定
+│   ├── tailwind/     # 共有Tailwind CSS設定
+│   └── typescript/   # 共有TypeScript設定
+├── Dockerfile        # マルチステージ本番イメージ
+└── turbo.json        # Turborepoタスク設定
 ```
 
-## What's inside?
+## 必要環境
 
-This Turborepo includes the following packages/apps:
+- Node.js 26
+- pnpm 12
 
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Corepackを使用する場合は、リポジトリで指定されたpnpmバージョンを有効化できます。
 
 ```sh
-cd my-turborepo
-turbo build
+corepack enable
+corepack prepare pnpm@12.29.0 --activate
 ```
 
-Without global `turbo`, use your package manager:
+## セットアップ
+
+リポジトリのルートで依存関係をインストールします。
 
 ```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
+pnpm install
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## 開発
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+すべてのワークスペースで開発サーバーを起動します。
 
 ```sh
-turbo build --filter=docs
+pnpm dev
 ```
 
-Without global `turbo`:
+Webアプリケーションのみ起動する場合は次のコマンドを使用します。
 
 ```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+pnpm --filter web dev
 ```
 
-### Develop
+起動後、ブラウザで <http://localhost:3000> を開いてください。
 
-To develop all apps and packages, run the following command:
+## コマンド
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+| コマンド              | 説明                             |
+| --------------------- | -------------------------------- |
+| `pnpm dev`            | ワークスペースを開発モードで起動 |
+| `pnpm build`          | ワークスペースをビルド           |
+| `pnpm lint`           | ワークスペースをlint             |
+| `pnpm typecheck`      | TypeScript型チェック             |
+| `pnpm format:all`     | リポジトリ全体のPrettierチェック |
+| `pnpm format:all:fix` | リポジトリ全体をPrettierで整形   |
+| `pnpm clean`          | 各ワークスペースの生成物を削除   |
+
+特定のワークスペースだけを対象にする場合は、Turborepoのフィルターを利用できます。
 
 ```sh
-cd my-turborepo
-turbo dev
+pnpm turbo build --filter=web
+pnpm turbo lint --filter=web
+pnpm turbo typecheck --filter=web
 ```
 
-Without global `turbo`, use your package manager:
+## Docker
+
+本番イメージをビルドします。
 
 ```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
+docker build -t mikanslice-www .
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+コンテナを起動します。
 
 ```sh
-turbo dev --filter=web
+docker run --rm -p 3000:3000 mikanslice-www
 ```
 
-Without global `turbo`:
+コンテナはポート3000でNext.jsサーバーを公開します。
 
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+## ライセンス
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+MIT License - 詳細は [LICENSE](LICENSE) を参照してください。

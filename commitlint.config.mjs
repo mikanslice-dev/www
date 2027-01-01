@@ -22,6 +22,9 @@ export default {
         "prettier",
         "tailwind",
         "typescript",
+        // infra
+        "docker",
+        "ci",
         // general
         "deps",
         "release",
